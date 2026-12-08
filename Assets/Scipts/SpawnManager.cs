@@ -4,6 +4,8 @@ using UnityEngine;
 
 public class SpawnManager : MonoBehaviour
 {
+    private PlayerController playerControllerScript;
+
     public GameObject obsctalePrefab;
     private Vector3 spawnPos = new Vector3(5, 0, 0);
 
@@ -13,10 +15,14 @@ public class SpawnManager : MonoBehaviour
     void Start()
     {
         InvokeRepeating("SpawnObstacle", startDelay, repeatRate);
+        playerControllerScript = GameObject.Find("Player").GetComponent<PlayerController>();
     }
 
     void SpawnObstacle()
     {
-        Instantiate(obsctalePrefab, spawnPos, obsctalePrefab.transform.rotation);
+        if(playerControllerScript.gameOver == false)
+        {
+            Instantiate(obsctalePrefab, spawnPos, obsctalePrefab.transform.rotation);
+        }
     }
 }

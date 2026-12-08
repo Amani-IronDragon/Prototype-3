@@ -4,6 +4,8 @@ using UnityEngine;
 
 public class PlayerController : MonoBehaviour
 {
+    public bool gameOver = false;
+
     //Declares the Rigidbody variable
     private Rigidbody playerRb;
 
@@ -34,8 +36,22 @@ public class PlayerController : MonoBehaviour
         }
     }
 
+
+    //If-else statement to test if player collided with the "Ground" or an "Obstacle"
     private void OnCollisionEnter(Collision collision)
     {
-        isOnGround = true;
+
+        //If they collided with the "Ground", set isOnGround = true 
+        if(collision.gameObject.CompareTag("Ground"))
+        {
+            isOnGround = true;
+        }
+
+        //and if they collide with an "Obstacle", set gameOver = true
+        else if(collision.gameObject.CompareTag("Obstacle"))
+        {
+            gameOver = true;
+            Debug.Log("Game Over!");
+        }
     }
 }
